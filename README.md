@@ -200,7 +200,22 @@ On first start, Book asks for access to your storage to save logs there. On Andr
 
 ## For developers
 
-Kotlin, platform APIs only (no WebView). Open in Android Studio, or build from the command line:
+Kotlin, platform APIs only (no WebView). The code, in `app/src/main/java/com/guny90/reader`:
+
+| File | Does |
+|---|---|
+| `MainActivity` | Builds the screen and connects the parts; lifecycle, keys, Back |
+| `Reader` | The open book: lays out chapters (the next one ahead), turns pages, links, position |
+| `PageView`, `Sidebar`, `ReadAloudBar`, `LookupPopup` | The views: page, menu panel, read-aloud bar, dictionary popup |
+| `ReaderMenu` | The menu and its sections; applies setting changes |
+| `LibraryController` | The Library screen and opening books |
+| `ReadAloudController` | Reading aloud, with the page following the voice |
+| `WordActions` | Selected words: dictionary, Google Translate, copy; adding dictionaries |
+| `SyncController` | Position sync and the shared books folder |
+| `ReaderSettings`, `ReadingState` | Saved settings, and each book's position, progress and dictionary |
+| `EpubBook`, `PdfBook`, `HtmlText`, `dict/`, `sync/` | Reading files, dictionaries and the sync server |
+
+Open in Android Studio, or build from the command line:
 
 ```sh
 ./gradlew assembleRelease   # app/build/outputs/apk/release/app-release.apk
