@@ -1,6 +1,5 @@
 package com.guny90.reader
 
-import android.content.SharedPreferences
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -58,32 +57,5 @@ class LibraryTest {
         lib.remove(lib.entries()[1])
         assertEquals(listOf("B"), lib.entries().map { it.title })
         assertFalse(a.exists())
-    }
-
-    /** Just enough SharedPreferences for Library (strings only). */
-    private class MemoryPrefs : SharedPreferences {
-        val map = HashMap<String, Any?>()
-        override fun getString(key: String, defValue: String?) = map[key] as String? ?: defValue
-        override fun edit(): SharedPreferences.Editor = object : SharedPreferences.Editor {
-            override fun putString(key: String, value: String?) = apply { map[key] = value }
-            override fun apply() {}
-            override fun commit() = true
-            override fun putStringSet(key: String, values: MutableSet<String>?) = this
-            override fun putInt(key: String, value: Int) = this
-            override fun putLong(key: String, value: Long) = this
-            override fun putFloat(key: String, value: Float) = this
-            override fun putBoolean(key: String, value: Boolean) = this
-            override fun remove(key: String) = apply { map.remove(key) }
-            override fun clear() = apply { map.clear() }
-        }
-        override fun getAll(): MutableMap<String, *> = map
-        override fun getStringSet(key: String, defValues: MutableSet<String>?) = defValues
-        override fun getInt(key: String, defValue: Int) = defValue
-        override fun getLong(key: String, defValue: Long) = defValue
-        override fun getFloat(key: String, defValue: Float) = defValue
-        override fun getBoolean(key: String, defValue: Boolean) = defValue
-        override fun contains(key: String) = map.containsKey(key)
-        override fun registerOnSharedPreferenceChangeListener(l: SharedPreferences.OnSharedPreferenceChangeListener?) {}
-        override fun unregisterOnSharedPreferenceChangeListener(l: SharedPreferences.OnSharedPreferenceChangeListener?) {}
     }
 }

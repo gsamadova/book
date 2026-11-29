@@ -94,6 +94,15 @@ object ErrorLog {
     }
 
     /**
+     * Saves [error] with its details to a log, as [write], and returns a message for the screen:
+     * [headline], the error in short, and where the details are.
+     */
+    fun message(context: Context, what: String, error: Throwable, headline: String): String {
+        val saved = write(context, what, error)
+        return "$headline\n${summary(error)}" + (saved?.let { "\n\nDetails are saved in\n$it" } ?: "")
+    }
+
+    /**
      * Logs any crash before the app closes, so a failure that wasn't caught still leaves its
      * details behind. Call once, early.
      */
